@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="id" class="h-full">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Daffa Nur Fauzi - Portfolio</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="/_sdk/element_sdk.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Rajdhani:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      box-sizing: border-box;
+    }
+    
+    :root {
+      --primary-bg: #0a0a0f;
+      --secondary-surface: #1a1a2e;
+      --text-color: #e0e0e0;
+      --primary-action: #ff0040;
+      --secondary-action: #00f0ff;
+    }
+    
+    * {
+      scrollbar-width: thin;
+      scrollbar-color: var(--primary-action) var(--primary-bg);
+    }
+    
+    .font-orbitron {
+      font-family: 'Orbitron', sans-serif;
+    }
+    
+    .font-rajdhani {
+      font-family: 'Rajdhani', sans-serif;
+    }
+    
+    /* Cyberpunk Glow Effects */
+    .neon-glow {
+      text-shadow: 0 0 10px var(--primary-action), 0 0 20px var(--primary-action), 0 0 40px var(--primary-action);
+    }
+    
+    .cyan-glow {
+      text-shadow: 0 0 10px var(--secondary-action), 0 0 20px var(--secondary-action), 0 0 40px var(--secondary-action);
+    }
+    
+    .box-glow {
+      box-shadow: 0 0 20px rgba(255, 0, 64, 0.3), inset 0 0 20px rgba(255, 0, 64, 0.1);
+    }
+    
+    .box-glow-cyan {
+      box-shadow: 0 0 20px rgba(0, 240, 255, 0.3), inset 0 0 20px rgba(0, 240, 255, 0.1);
+    }
+    
+    /* Animated Background Grid */
+    .cyber-grid {
+      background-image: 
+        linear-gradient(rgba(0, 240, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 240, 255, 0.03) 1px, transparent 1px);
+      background-size: 50px 50px;
+      animation: gridMove 20s linear infinite;
+    }
+    
+    @keyframes gridMove {
+      0% { background-position: 0 0; }
+      100% { background-position: 50px 50px; }
+    }
+    
+    /* Glitch Effect */
+    .glitch {
+      position: relative;
+    }
+    
+    .glitch::before,
+    .glitch::after {
+      content: attr(data-text);
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+    }
+    
+    .glitch::before {
+      animation: glitch-1 0.3s infinite linear alternate-reverse;
+      clip-path: polygon(0 0, 100% 0, 100% 35%, 0 35%);
+      color: var(--secondary-action);
+    }
+    
+    .glitch::after {
+      animation: glitch-2 0.3s infinite linear alternate-reverse;
+      clip-path: polygon(0 65%, 100% 65%, 100% 100%, 0 100%);
+      color: var(--primary-action);
+    }
+    
+    @keyframes glitch-1 {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-3px); }
+    }
+    
+    @keyframes glitch-2 {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(3px); }
+    }
+    
+    /* Scanning Line Effect */
+    .scan-line::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--secondary-action), transparent);
+      animation: scan 3s linear infinite;
+    }
+    
+    @keyframes scan {
+      0% { top: 0; opacity: 1; }
+      50% { opacity: 0.5; }
+      100% { top: 100%; opacity: 1; }
+    }
+    
+    /* Pulse Animation */
+    .pulse-ring {
+      animation: pulse-ring 2s infinite;
+    }
+    
+    @keyframes pulse-ring {
+      0% { box-shadow: 0 0 0 0 rgba(255, 0, 64, 0.7); }
+      70% { box-shadow: 0 0 0 15px rgba(255, 0, 64, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(255, 0, 64, 0); }
+    }
+    
+    /* Hover Effects */
+    .cyber-btn {
+      position: relative;
+      overflow: hidden;
+      transition: all 0.3s ease;
+    }
+    
+    .cyber-btn::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+      transition: left 0.5s ease;
+    }
+    
+    .cyber-btn:hover::before {
+      left: 100%;
+    }
+    
+    .cyber-btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 30px rgba(255, 0, 64, 0.4);
+    }
+    
+    /* Card Hover */
+    .cyber-card {
+      transition: all 0.4s ease;
+      position: relative;
+    }
+    
+    .cyber-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      border: 1px solid transparent;
+      transition: all 0.4s ease;
+    }
+    
+    .cyber-card:hover {
+      transform: translateY(-10px) scale(1.02);
+    }
+    
+    .cyber-card:hover::before {
+      border-color: var(--primary-action);
+      box-shadow: 0 0 30px rgba(255, 0, 64, 0.3);
+    }
+    
+    /* Skill Bar Animation */
+    .skill-fill {
+      animation: skillLoad 1.5s ease-out forwards;
+      transform-origin: left;
+    }
+    
+    @keyframes skillLoad {
+      from { transform: scaleX(0); }
+      to { transform: scaleX(1); }
+    }
+    
+    /* Float Animation */
+    .float {
+      animation: float 3s ease-in-out infinite;
+    }
+    
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+    
+    /* Navigation Active State */
+    .nav-link {
+      position: relative;
+    }
+    
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      bottom: -5px;
+      left: 50%;
+      width: 0;
+      height: 2px;
+      background: var(--primary-action);
+      transition: all 0.3s ease;
+      transform: translateX(-50%);
+    }
+    
+    .nav-link:hover::after {
+      width: 100%;
+    }
+    
+    /* Image Container */
+    .profile-frame {
+      position: relative;
+      border: 3px solid var(--primary-action);
+      clip-path: polygon(10% 0, 100% 0, 100% 90%, 90% 100%, 0 100%, 0 10%);
+    }
+    
+    .profile-frame::before {
+      content: '';
+      position: absolute;
+      top: -3px;
+      left: -3px;
+      right: -3px;
+      bottom: -3px;
+      background: linear-gradient(45deg, var(--primary-action), var(--secondary-action));
+      z-index: -1;
+      clip-path: polygon(10% 0, 100% 0, 100% 90%, 90% 100%, 0 100%, 0 10%);
+    }
+    
+    /* Section Divider */
+    .cyber-divider {
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--primary-action), var(--secondary-action), var(--primary-action), transparent);
+    }
+    
+    /* Smooth Scroll */
+    html {
+      scroll-behavior: smooth;
+    }
+    
+    /* Corner Decorations */
+    .corner-deco::before,
+    .corner-deco::after {
+      content: '';
+      position: absolute;
+      width: 20px;
+      height: 20px;
+      border: 2px solid var(--primary-action);
+    }
+    
+    .corner-deco::before {
+      top: 0;
+      left: 0;
+      border-right: none;
+      border-bottom: none;
+    }
+    
+    .corner-deco::after {
+      bottom: 0;
+      right: 0;
+      border-left: none;
+      border-top: none;
+    }
+  </style>
+</head>
+<body class="h-full bg-[#0a0a0f] text-[#e0e0e0] font-rajdhani overflow-auto">
+  <div id="app-wrapper" class="w-full min-h-full cyber-grid">
+    
+    <!-- Navigation Header -->
+    <header id="header" class="fixed top-0 left-0 right-0 z-50 bg-[#0a0a0f]/90 backdrop-blur-md border-b border-[#ff0040]/30">
+      <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex items-center justify-between h-16 sm:h-20">
+          <!-- Logo -->
+          <div class="flex items-center space-x-2">
+            <div class="w-10 h-10 sm:w-12 sm:h-12 relative">
+              <svg viewBox="0 0 50 50" class="w-full h-full">
+                <polygon points="25,2 48,15 48,35 25,48 2,35 2,15" fill="none" stroke="#ff0040" stroke-width="2"/>
+                <polygon points="25,8 42,18 42,32 25,42 8,32 8,18" fill="none" stroke="#00f0ff" stroke-width="1"/>
+                <text x="25" y="30" text-anchor="middle" fill="#ff0040" font-family="Orbitron" font-size="14" font-weight="bold">D</text>
+              </svg>
+            </div>
+            <span id="site-name" class="font-orbitron font-bold text-lg sm:text-xl text-[#ff0040] neon-glow">DAFFA.DEV</span>
+          </div>
+          
+          <!-- Desktop Navigation -->
+          <div class="hidden md:flex items-center space-x-8">
+            <a href="#home" class="nav-link font-semibold text-[#e0e0e0] hover:text-[#00f0ff] transition-colors">Home</a>
+            <a href="#about" class="nav-link font-semibold text-[#e0e0e0] hover:text-[#00f0ff] transition-colors">About</a>
+            <a href="#skills" class="nav-link font-semibold text-[#e0e0e0] hover:text-[#00f0ff] transition-colors">Skills</a>
+            <a href="#portfolio" class="nav-link font-semibold text-[#e0e0e0] hover:text-[#00f0ff] transition-colors">Portfolio</a>
+            <a href="#experience" class="nav-link font-semibold text-[#e0e0e0] hover:text-[#00f0ff] transition-colors">Experience</a>
+            <a href="#contact" class="cyber-btn px-6 py-2 bg-[#ff0040] text-white font-semibold rounded border border-[#ff0040] hover:bg-transparent">Contact</a>
+          </div>
+          
+          <!-- Mobile Menu Button -->
+          <button id="mobile-menu-btn" class="md:hidden w-10 h-10 flex flex-col items-center justify-center space-y-1.5 border border-[#ff0040] rounded">
+            <span class="w-6 h-0.5 bg-[#ff0040] transition-all"></span>
+            <span class="w-6 h-0.5 bg-[#ff0040] transition-all"></span>
+            <span class="w-6 h-0.5 bg-[#ff0040] transition-all"></span>
+          </button>
+        </div>
+        
+        <!-- Mobile Navigation -->
+        <div id="mobile-menu" class="hidden md:hidden pb-4">
+          <div class="flex flex-col space-y-3 border-t border-[#ff0040]/30 pt-4">
+            <a href="#home" class="font-semibold text-[#e0e0e0] hover:text-[#00f0ff] py-2">Home</a>
+            <a href="#about" class="font-semibold text-[#e0e0e0] hover:text-[#00f0ff] py-2">About</a>
+            <a href="#skills" class="font-semibold text-[#e0e0e0] hover:text-[#00f0ff] py-2">Skills</a>
+            <a href="#portfolio" class="font-semibold text-[#e0e0e0] hover:text-[#00f0ff] py-2">Portfolio</a>
+            <a href="#experience" class="font-semibold text-[#e0e0e0] hover:text-[#00f0ff] py-2">Experience</a>
+            <a href="#contact" class="cyber-btn px-6 py-2 bg-[#ff0040] text-white font-semibold rounded text-center">Contact</a>
+          </div>
+        </div>
+      </nav>
+    </header>
+    
+    <!-- Hero Section -->
+    <section id="home" class="min-h-screen flex items-center justify-center pt-20 px-4 sm:px-6 lg:px-8 relative overflow-hidden">
+      <!-- Background Elements -->
+      <div class="absolute inset-0 overflow-hidden pointer-events-none">
+        <div class="absolute top-20 left-10 w-32 h-32 border border-[#ff0040]/20 rounded-full animate-pulse"></div>
+        <div class="absolute bottom-20 right-10 w-48 h-48 border border-[#00f0ff]/20 rotate-45"></div>
+        <div class="absolute top-1/3 right-1/4 w-2 h-2 bg-[#ff0040] rounded-full pulse-ring"></div>
+        <div class="absolute bottom-1/3 left-1/4 w-2 h-2 bg-[#00f0ff] rounded-full pulse-ring" style="animation-delay: 1s;"></div>
+      </div>
+      
+      <div class="max-w-7xl mx-auto w-full">
+        <div class="grid lg:grid-cols-2 gap-12 items-center">
+          <!-- Text Content -->
+          <div class="text-center lg:text-left order-2 lg:order-1">
+            <div class="inline-block px-4 py-1 border border-[#00f0ff] text-[#00f0ff] text-sm font-semibold mb-4 tracking-widest">
+              WELCOME TO MY PORTFOLIO
+            </div>
+            <h1 id="hero-title" class="font-orbitron text-4xl sm:text-5xl lg:text-6xl font-bold mb-4 glitch" data-text="DAFFA NUR FAUZI">
+              DAFFA NUR FAUZI
+            </h1>
+            <p id="hero-subtitle" class="text-xl sm:text-2xl text-[#00f0ff] font-semibold mb-6 cyan-glow">
+              🎮 Bermain Game
+            </p>
+            <p class="text-lg text-[#e0e0e0]/80 mb-8 leading-relaxed max-w-xl mx-auto lg:mx-0">
+              Saya adalah individu yang berdedikasi, teliti, dan memiliki semangat tinggi dalam mengembangkan kemampuan di bidang yang saya tekuni. Saya terbiasa bekerja secara terstruktur, mampu beradaptasi dengan cepat, serta memiliki komitmen untuk memberikan hasil terbaik dalam setiap pekerjaan.
+            </p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
+              <a href="#portfolio" class="cyber-btn px-8 py-3 bg-[#ff0040] text-white font-bold rounded border-2 border-[#ff0040] text-center">
+                <span class="flex items-center justify-center gap-2">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"/>
+                  </svg>
+                  Lihat Portofolio
+                </span>
+              </a>
+              <a href="#contact" class="cyber-btn px-8 py-3 bg-transparent text-[#00f0ff] font-bold rounded border-2 border-[#00f0ff] text-center hover:bg-[#00f0ff]/10">
+                <span class="flex items-center justify-center gap-2">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+                  </svg>
+                  Hubungi Saya
+                </span>
+              </a>
+            </div>
+          </div>
+          
+          <!-- Profile Image -->
+          <div class="order-1 lg:order-2 flex justify-center">
+            <div class="relative">
+              <!-- Decorative Rings -->
+              <div class="absolute -inset-4 border-2 border-[#ff0040]/30 rounded-full animate-spin" style="animation-duration: 20s;"></div>
+              <div class="absolute -inset-8 border border-[#00f0ff]/20 rounded-full animate-spin" style="animation-duration: 30s; animation-direction: reverse;"></div>
+              
+              <!-- Profile Frame -->
+              <div class="profile-frame w-64 h-64 sm:w-80 sm:h-80 overflow-hidden relative scan-line float">
+                <img 
+                  src="https://raw.githubusercontent.com/NiaCasmita599/uca/refs/heads/main/IMG-20260209-WA0156.jpg" 
+                  alt="Daffa Nur Fauzi"
+                  loading="lazy"
+                  class="w-full h-full object-cover"
+                  onerror="console.error('Image failed to load:', this.src); this.style.background='linear-gradient(135deg, #1a1a2e, #0a0a0f)'; this.alt='Image unavailable';"
+                >
+                <!-- Overlay -->
+                <div class="absolute inset-0 bg-gradient-to-t from-[#0a0a0f]/80 via-transparent to-transparent"></div>
+              </div>
+              
+              <!-- Status Badge -->
+              <div class="absolute -bottom-4 left-1/2 -translate-x-1/2 px-4 py-2 bg-[#1a1a2e] border border-[#00f0ff] rounded">
+                <span class="flex items-center gap-2 text-sm font-semibold">
+                  <span class="w-2 h-2 bg-[#00ff00] rounded-full animate-pulse"></span>
+                  Available for Work
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Scroll Indicator -->
+      <div class="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 animate-bounce">
+        <span class="text-xs text-[#e0e0e0]/50 tracking-widest">SCROLL</span>
+        <svg class="w-6 h-6 text-[#
